@@ -1,0 +1,530 @@
+
+/* --------------------------------------------------------------
+   public/style.css  \u2013  Ultra-Premium "Diamond" Theme
+   -------------------------------------------------------------- */
+:root {
+  /* \ud83d\udc8e Ultra-Premium colour palette \u2013 luxurious depth */
+  --clr-bg           : linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 50%, #16213e 100%);
+  --clr-surface      : rgba(255, 255, 255, 0.95);
+  --clr-surface-glass: rgba(255, 255, 255, 0.1);
+  --clr-primary      : linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --clr-primary-dk   : linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+  --clr-accent       : #fbbf24;
+  --clr-danger       : linear-gradient(135deg, #f43f5e 0%, #dc2626 100%);
+  --clr-muted        : #94a3b8;
+  --clr-text-primary : #1e293b;
+  --clr-text-secondary : #475569;
+  --clr-input-bg     : rgba(248, 250, 252, 0.8);
+  --clr-input-border : #e2e8f0;
+  --clr-gold         : linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  --clr-platinum     : linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+
+  /* \ud83d\udc8e Premium typography \u2013 elegant hierarchy */
+  --ff-base          : "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ff-display       : "Inter Display", "Inter", sans-serif;
+  --fs-base          : 1rem;
+  --fs-sm            : .875rem;
+  --fs-lg            : 1.125rem;
+  --fs-xl            : 1.25rem;
+  --fs-2xl           : 1.5rem;
+
+  /* \ud83d\udc8e Layout & luxurious motion */
+  --radius-sm        : .375rem;
+  --radius           : .75rem;
+  --radius-lg        : 1rem;
+  --radius-xl        : 1.5rem;
+  --shadow-elev      : 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-elev-lg   : 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --shadow-glow      : 0 0 20px rgba(102, 126, 234, 0.4);
+  --transition-fast  : .2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: .3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-luxury : .4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* -----------------------------------------------------------------
+   Global resets & page scaffolding with premium backdrop
+   ----------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--ff-base);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  background: var(--clr-bg);
+  color: var(--clr-text-secondary);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* \ud83d\udc8e Animated background particles */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(251, 191, 36, 0.05) 0%, transparent 50%);
+  animation: floatingBackground 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes floatingBackground {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(-20px, -20px) rotate(1deg); }
+  66% { transform: translate(20px, -10px) rotate(-1deg); }
+}
+
+/* -----------------------------------------------------------------
+   Central container with glassmorphism effect
+   ----------------------------------------------------------------- */
+.container {
+  flex: 1;
+  max-width: 800px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 1;
+  animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* -----------------------------------------------------------------
+   Headings \u2013 premium typography with shimmer effect
+   ----------------------------------------------------------------- */
+h1 {
+  margin: .5rem 0 2rem;
+  font-weight: 700;
+  font-size: var(--fs-2xl);
+  font-family: var(--ff-display);
+  text-align: center;
+  background: var(--clr-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--clr-primary);
+  border-radius: 2px;
+  animation: expandWidth 2s ease-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.2); }
+}
+
+@keyframes expandWidth {
+  0%, 100% { width: 60px; opacity: 0.7; }
+  50% { width: 100px; opacity: 1; }
+}
+
+/* -----------------------------------------------------------------
+   Chat area \u2013 premium glass card with advanced effects
+   ----------------------------------------------------------------- */
+#chat {
+  display: flex;
+  flex-direction: column;
+  height: 70vh;
+  overflow-y: auto;
+  padding: 2rem;
+  background: var(--clr-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-elev-lg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px);
+  position: relative;
+  animation: fadeInScale 0.6s ease-out 0.2s both;
+}
+
+#chat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(102, 126, 234, 0.5), 
+    transparent
+  );
+  animation: slideAcross 3s ease-in-out infinite;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideAcross {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* \ud83d\udc8e Luxurious scroll-bar */
+#chat::-webkit-scrollbar {
+  width: 12px;
+}
+#chat::-webkit-scrollbar-track {
+  background: rgba(248, 250, 252, 0.5);
+  border-radius: 6px;
+}
+#chat::-webkit-scrollbar-thumb {
+  background: var(--clr-primary);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: all var(--transition-smooth);
+}
+#chat::-webkit-scrollbar-thumb:hover {
+  background-clip: border-box;
+  background: var(--clr-primary-dk);
+}
+
+/* -----------------------------------------------------------------
+   Message blocks \u2013 elegant cards with hover effects
+   ----------------------------------------------------------------- */
+.msg {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  line-height: 1.6;
+  word-break: break-word;
+  border-radius: var(--radius-lg);
+  position: relative;
+  animation: messageSlide 0.4s ease-out;
+  transition: all var(--transition-smooth);
+}
+
+.msg:hover {
+  transform: translateX(5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes messageSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.user {
+  font-weight: 600;
+  color: var(--clr-text-primary);
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border-left: 3px solid;
+  border-image: var(--clr-primary) 1;
+}
+
+.assistant {
+  color: var(--clr-text-secondary);
+  background: rgba(248, 250, 252, 0.8);
+  border-left: 3px solid var(--clr-muted);
+}
+
+.timestamp {
+  font-size: var(--fs-sm);
+  color: var(--clr-muted);
+  margin-left: .5rem;
+  opacity: 0;
+  animation: fadeIn 0.3s ease-out 0.2s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* -----------------------------------------------------------------
+   Input form \u2013 premium controls with micro-interactions
+   ----------------------------------------------------------------- */
+#form {
+  display: flex;
+  gap: .75rem;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: var(--clr-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-elev);
+  animation: slideUp 0.6s ease-out 0.4s both;
+}
+
+/* \ud83d\udc8e Luxurious input field */
+#input {
+  flex: 1;
+  padding: 1rem 1.25rem;
+  font-size: var(--fs-base);
+  font-family: inherit;
+  color: var(--clr-text-primary);
+  background: var(--clr-input-bg);
+  border: 2px solid var(--clr-input-border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-luxury);
+  position: relative;
+}
+
+#input:focus {
+  outline: none;
+  border-color: transparent;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2), var(--shadow-glow);
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+#input::placeholder {
+  color: var(--clr-muted);
+  transition: opacity var(--transition-fast);
+}
+
+#input:focus::placeholder {
+  opacity: 0.5;
+}
+
+/* \ud83d\udc8e Premium send button with ripple effect */
+#send {
+  flex-shrink: 0;
+  padding: 1rem 1.5rem;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: #fff;
+  background: var(--clr-primary);
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-luxury);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#send::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+#send:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+#send:active {
+  transform: translateY(-1px) scale(1.02);
+}
+
+#send:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* \ud83d\udc8e Elegant danger button */
+#clear {
+  margin-top: 1rem;
+  align-self: flex-end;
+  padding: 0.75rem 1.25rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: #fff;
+  background: var(--clr-danger);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+#clear:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(244, 63, 94, 0.3);
+}
+
+/* -----------------------------------------------------------------
+   Typing indicator \u2013 sophisticated bouncing dots
+   ----------------------------------------------------------------- */
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  margin: 1rem 0;
+  padding: 1rem;
+  background: rgba(248, 250, 252, 0.8);
+  border-radius: var(--radius-lg);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.typing-indicator .dot {
+  width: 8px;
+  height: 8px;
+  margin: 0 4px;
+  background: var(--clr-primary);
+  border-radius: 50%;
+  animation: luxuryBounce 1.4s infinite ease-in-out;
+}
+
+.typing-indicator .dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator .dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes luxuryBounce {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* -----------------------------------------------------------------
+   Premium responsive design
+   ----------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .container { 
+    margin: 1rem auto; 
+    padding: 0 .75rem;
+  }
+  
+  h1 { 
+    font-size: var(--fs-xl);
+    margin-bottom: 1.5rem;
+  }
+  
+  #chat { 
+    height: 60vh; 
+    padding: 1.5rem;
+  }
+  
+  #form {
+    padding: 1rem;
+    gap: .5rem;
+  }
+  
+  #input {
+    padding: .875rem 1rem;
+  }
+  
+  #send {
+    padding: .875rem 1.25rem;
+    font-size: var(--fs-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .container { 
+    margin: .5rem auto; 
+    padding: 0 .5rem;
+  }
+  
+  h1 { 
+    font-size: var(--fs-lg);
+  }
+  
+  #chat { 
+    height: 55vh; 
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+  }
+  
+  .msg {
+    padding: .875rem 1rem;
+    margin: .75rem 0;
+  }
+}
+
+/* -----------------------------------------------------------------
+   Advanced animations and effects
+   ----------------------------------------------------------------- */
+
+/* \ud83d\udc8e Loading shimmer effect */
+.loading-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmerLoad 1.5s infinite;
+}
+
+@keyframes shimmerLoad {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* \ud83d\udc8e Smooth height transitions for dynamic content */
+.smooth-height {
+  transition: height var(--transition-luxury);
+  overflow: hidden;
+}
+
+/* \ud83d\udc8e Luxury focus visible styles */
+*:focus-visible {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* --------------------------------------------------------------
+   End of ultra-premium diamond theme
+   -------------------------------------------------------------- */
