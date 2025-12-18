@@ -1,0 +1,32 @@
+@echo off
+rem ---- create Dockerfile ----
+(
+echo # -------------------------------------------------
+echo # Dockerfile – Ollama + Node (CPU-only) + your server
+echo # -------------------------------------------------
+echo FROM node:20-alpine AS base
+echo.
+echo # ---- system dependencies required by Ollama ----
+echo RUN apk add --no-cache curl ca-certificates gnupg libstdc++
+echo.
+echo # ---- install Ollama (Linux x86_64) ----
+echo RUN curl -fsSL https://ollama.com/install.sh ^| sh
+echo.
+echo # ---- pull the model at build time (change if you want another) ----
+echo ARG OLLAMA_MODEL=phi3:mini
+echo RUN ollama pull %%%OLLAMA_MODEL%%%
+echo.
+echo # ---- copy Node app ----
+echo WORKDIR /app
+echo COPY package*.json ./
+echo RUN npm ci --omit=dev
+echo.
+echo COPY . .
+echo.
+echo # expose ports: 11434 for Ollama internal API, 3000 for public Express API
+echo EXPOSE 11434 3000
+echo.
+echo # start Ollama in background then launch the Node server
+echo CMD ["sh", "-c", "ollama serve & npm start"]
+) > Dockerfile
+echo Dockerfile created.
